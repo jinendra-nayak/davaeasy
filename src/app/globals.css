@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #10201a;
+  --muted: #5b6b64;
+  --line: #e3ece7;
+  --mint: #eef7f2;
+  --mint-2: #dff0e7;
+  --brand: #0b7a55;
+  --brand-dark: #075a3f;
+  --brand-ink: #043d2a;
+  --accent: #f3b94a;
+  --danger: #c2410c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-mint: var(--mint);
+  --color-mint-2: var(--mint-2);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --shadow-soft: 0 1px 2px rgb(16 32 26 / 0.04), 0 8px 24px -12px rgb(16 32 26 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(16 32 26 / 0.05), 0 20px 40px -16px rgb(11 122 85 / 0.25);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Drawer / dialog animations (Radix data-state) */
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slide-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes slide-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.drawer-right[data-state="open"] { animation: slide-in-right 280ms cubic-bezier(.22,1,.36,1); }
+.drawer-right[data-state="closed"] { animation: slide-out-right 200ms ease-in; }
+.drawer-left[data-state="open"] { animation: slide-in-left 280ms cubic-bezier(.22,1,.36,1); }
+.drawer-left[data-state="closed"] { animation: slide-out-left 200ms ease-in; }
+.overlay[data-state="open"] { animation: fade-in 200ms ease-out; }
+.overlay[data-state="closed"] { animation: fade-out 200ms ease-in; }
